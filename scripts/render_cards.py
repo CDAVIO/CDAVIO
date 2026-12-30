@@ -183,8 +183,7 @@ def activity():
     )
 
     last = dt.date.fromisoformat(days[-1]["date"])
-    updated = f"{last.day} {last:%b %Y}"
-    blink = "" if STATIC else '<animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/>'
+    updated = f"{last.day} {last:%B %Y}"
 
     body = background(w, h, glow_x=.15) + f"""
     {count_up}{final_total}
@@ -192,10 +191,7 @@ def activity():
     {stat_svg}
     {''.join(months)}
     {''.join(cells)}
-    <g class="fade" {delay(1.7)}>
-      <circle cx="78" cy="310" r="4" fill="#22c55e">{blink}</circle>
-      <text class="m" x="92" y="314" font-size="13" fill="{MUTED}">auto-updated {updated}</text>
-    </g>
+    <text class="s fade" {delay(1.7)} x="{gx:.0f}" y="314" font-size="15" font-weight="500" fill="{MUTED}">Last updated <tspan fill="{WHITE}" font-weight="600">{updated}</tspan></text>
   </g>"""
     return svg(w, h, f"{total} contributions in the last year", body)
 
