@@ -6,6 +6,7 @@ STATIC=1 renders every card at its final frame (for screenshots).
 
 Refresh the contribution data first with:
     python3 scripts/render_cards.py --fetch
+.github/workflows/update-cards.yml does this every 6 hours.
 """
 from html import escape
 import datetime as dt
@@ -181,12 +182,20 @@ def activity():
         for i, (label, value) in enumerate(stats)
     )
 
+    last = dt.date.fromisoformat(days[-1]["date"])
+    updated = f"{last.day} {last:%b %Y}"
+    blink = "" if STATIC else '<animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/>'
+
     body = background(w, h, glow_x=.15) + f"""
     {count_up}{final_total}
     <text class="m rise" {delay(.2)} x="66" y="122" font-size="15" fill="{LAVENDER}" letter-spacing="1">contributions in the last year</text>
     {stat_svg}
     {''.join(months)}
     {''.join(cells)}
+    <g class="fade" {delay(1.7)}>
+      <circle cx="78" cy="310" r="4" fill="#22c55e">{blink}</circle>
+      <text class="m" x="92" y="314" font-size="13" fill="{MUTED}">auto-updated {updated}</text>
+    </g>
   </g>"""
     return svg(w, h, f"{total} contributions in the last year", body)
 
